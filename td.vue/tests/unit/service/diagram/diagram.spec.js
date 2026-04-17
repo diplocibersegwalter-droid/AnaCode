@@ -1,15 +1,11 @@
-import cells from '@/service/diagram/v1/cells.js';
 import diagram from '@/service/diagram/diagram.js';
 import events from '@/service/x6/graph/events.js';
 import dataChanged from '@/service/x6/graph/data-changed.js';
 import graphFactory from '@/service/x6/graph/graph.js';
 import store from '@/store/index.js';
-import tmActions from '@/store/actions/threatmodel.js';
 
 describe('service/diagram/diagram.js', () => {
     let diagramMock, graphMock, storeMock;
-    const nodesMock = ['one', 'two'];
-    const edgesMock = ['three'];
     const cellsMock = [ 'cell1' ];
 
     beforeEach(() => {
@@ -35,7 +31,6 @@ describe('service/diagram/diagram.js', () => {
         graphFactory.getReadonlyGraph = jest.fn().mockReturnValue(graphMock);
         graphFactory.getEditGraph = jest.fn().mockReturnValue(graphMock);
         dataChanged.updateStyleAttrs = jest.fn();
-        cells.map = jest.fn().mockReturnValue({ nodes: nodesMock, edges: edgesMock });
         store.get = jest.fn().mockReturnValue(storeMock);
     });
 
@@ -102,15 +97,8 @@ describe('service/diagram/diagram.js', () => {
             });
         });
 
-        describe('v2', () => {
-            beforeEach(() => {
-                diagramMock.version = '2.0';
-                diagram.draw(null, diagramMock);
-            });
-
-            it('gets the graph json', () => {
-                expect(graphMock.fromJSON).toHaveBeenCalledTimes(1);
-            });
+        it('gets the graph json', () => {
+            expect(graphMock.fromJSON).toHaveBeenCalledTimes(1);
         });
     });
 
